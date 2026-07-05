@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ALTHIR DIGITAL WR Calculator</title>
+<style>
+body{margin:0;font-family:Arial;background:linear-gradient(135deg,#081b3a,#102b68);display:flex;justify-content:center;align-items:center;height:100vh;color:#fff}
+.card{width:380px;background:rgba(255,255,255,.08);backdrop-filter:blur(10px);padding:25px;border-radius:18px;box-shadow:0 0 25px #0006}
+h1{text-align:center} h1 span{color:gold}
+input,button{width:100%;padding:12px;margin:8px 0;border:none;border-radius:10px;font-size:16px}
+input{background:#ffffff22;color:#fff}button{background:gold;font-weight:bold;cursor:pointer}
+#hasil{display:none;margin-top:20px;text-align:center;background:#ffffff15;padding:15px;border-radius:10px}
+.num{font-size:46px;color:gold;font-weight:bold}
+.small{opacity:.9}
+</style></head>
+<body><div class="card">
+<h1>ALTHIR <span>DIGITAL</span></h1>
+<p align=center>MLBB Win Rate Calculator</p>
+<input id=m type=number placeholder="Total Match">
+<input id=w type=number placeholder="WR Saat Ini (%)">
+<input id=t type=number placeholder="Target WR (%)">
+<button onclick="calc()">🚀 Hitung</button>
+<div id=hasil>
+<div class=num id=n>0</div>
+<div id=txt class=small></div>
+<button onclick="copyRes()">📋 Copy Hasil</button>
+</div>
+</div>
+<script>
+function calc(){
+let m=+match.value,w=+wr.value,t=+target.value;
+}
+const match=document.getElementById('m');
+const wr=document.getElementById('w');
+const target=document.getElementById('t');
+function calc(){
+let m=+match.value,w=+wr.value,t=+target.value;
+if(!m||!w||!t){alert('Lengkapi data');return;}
+if(t<=w||t>=100){alert('Target WR harus lebih besar dari WR saat ini dan kurang dari 100%.');return;}
+let win=m*w/100;
+let td=t/100;
+let x=Math.ceil(((td*m)-win)/(1-td));
+document.getElementById('hasil').style.display='block';
+document.getElementById('n').textContent=x;
+document.getElementById('txt').innerHTML='Harus menang <b>'+x+'</b> match berturut-turut untuk mencapai <b>'+t+'%</b> WR.';
+}
+function copyRes(){
+navigator.clipboard.writeText(document.getElementById('txt').innerText);
+alert('Hasil disalin');
+}
+</script></body></html> 
